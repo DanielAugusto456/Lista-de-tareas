@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Lista de tareas</title>
+    <link rel="stylesheet" href="diseño.css">
+</head>
+
+<body>
+    <div>
+        <label for="txt_tarea" id="lbl_texto">Escriba su tarea</label>
+
+        <input type="text" name="txt_tarea" id="txt_tarea">
+
+        <input type="button" value="Agregar">
+
+        <h2>Lista de tareas</h2>
+
+        <label>Filtro</label>
+        <select name="tipo tareas" id="combo_tarea">
+            <option value="Todas">todas</option>
+            <option value="Pendientes">pendientes</option>
+            <option value="Completadas">completadas</option>
+        </select>
+
+        <ul>
+        </ul>
+
+        <p id="contador">Tareas pendientes:</p>
+        <input type="button" value="Limpiar tareas" id="btn_limparTareas"/>
+
+        <script src="script.js"></script>
+    </div>
+
+</body>
+
+</html>
