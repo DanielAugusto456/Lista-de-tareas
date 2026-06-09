@@ -1,0 +1,26 @@
+name: Deploy to Surge.sh
+
+on:
+  push:
+    branches: [ "main" ]  
+  workflow_dispatch:       
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Surge CLI
+        run: npm install -g surge
+
+      - name: Deploy to Surge
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: surge --project . --domain lista-tareas.surge.sh --token $SURGE_TOKEN
